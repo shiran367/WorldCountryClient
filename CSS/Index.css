@@ -1,0 +1,324 @@
+/* ==========================================================================
+   GLOBAL CONFIGURATION & GLASSMORPHIC VARIABLES
+   ========================================================================== */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #020617 100%);
+    --bg-card: rgba(30, 41, 59, 0.6);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    --accent-gold: #f59e0b;
+    --accent-cyan: #06b6d4;
+    --primary: #6366f1;
+    --success: #10b981;
+    --danger: #f43f5e;
+    
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --radius-lg: 24px;
+    --radius-md: 14px;
+    --shadow-glow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Dashboard Overall Structural Layout Wrapper */
+.dashboard-wrapper {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   TOP FLOATING WELCOME HEADER PANEL
+   ========================================================================== */
+.welcome-banner-glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-glow);
+    padding: 24px 35px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-text-side h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #ffffff, #e2e8f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome-text-side p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.stats-mini-badge {
+    display: flex;
+    gap: 15px;
+}
+
+.stats-mini-badge span {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-glass);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   3D GLOBE CANVAS CONTAINER AND INTERACTIVITY BLOCK
+   ========================================================================== */
+.globe-stage-panel {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+    width: 100%;
+    height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#globeVisualizationContainer {
+    width: 400px;
+    height: 400px;
+    cursor: grab;
+}
+
+#globeVisualizationContainer:active {
+    cursor: grabbing;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.globe-legend-ui {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    gap: 20px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-glass);
+    font-size: 0.85rem;
+}
+
+.legend-dot { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+.legend-dot.visited i { color: var(--success); }
+.legend-dot.wishlist i { color: var(--accent-gold); }
+.legend-dot.unexplored i { color: rgba(255, 255, 255, 0.2); }
+
+/* ==========================================================================
+   REAL-TIME STREAMING COMMENTS ACTIVITY TICKER
+   ========================================================================== */
+.live-shares-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.panel-headline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-headline-row h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-headline-row h2 i {
+    color: var(--accent-cyan);
+}
+
+/* Live Synchronization Pulse Elements */
+.live-status-pulse-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(6, 182, 212, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-cyan);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseAnimation 2s infinite;
+}
+
+@keyframes pulseAnimation {
+    0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
+    100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+.live-feed-scrollbox {
+    max-height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 5px;
+}
+
+/* Feed Dynamic Comment Card Node Block */
+.feed-comment-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: var(--transition-smooth);
+    animation: slideInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feed-comment-card:hover {
+    background: rgba(15, 23, 42, 0.7);
+    border-color: rgba(6, 182, 212, 0.2);
+    transform: translateX(3px);
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feed-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.user-meta-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.user-meta-info .author-name { color: #f8fafc; }
+.user-meta-info .country-tag { color: var(--accent-cyan); display: flex; align-items: center; gap: 5px; }
+
+.timestamp-meta {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.feed-card-body {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 2px 0;
+}
+
+.feed-card-stars {
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    display: flex;
+    gap: 3px;
+}
+
+.feed-placeholder {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   SIDEBAR NAVIGATION GRAPHICAL STYLES (Enriched Sync)
+   ========================================================================== */
+.modern-sidebar {
+    position: fixed; top: 0; left: -280px; width: 280px; height: 100vh;
+    background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5); border-right: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 99999; transition: left 0.3s ease-in-out; display: flex; flex-direction: column; padding: 30px 20px; box-sizing: border-box;
+}
+.modern-sidebar.active { left: 0 !important; }
+.sidebar-header { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 20px; margin-bottom: 30px; }
+.sidebar-header h3 { margin: 0; font-size: 1.4rem; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 12px; }
+.sidebar-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
+.sidebar-links li a { display: flex; align-items: center; gap: 15px; color: #94a3b8; text-decoration: none; padding: 14px 18px; border-radius: 12px; font-weight: 500; font-size: 1rem; transition: all 0.3s ease; border: 1px solid transparent; }
+.sidebar-links li a:hover { color: white; background: rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.3); padding-left: 24px; }
+#sidebarLogout { margin-top: auto; color: #f43f5e; }
+#sidebarLogout:hover { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); color: #ff859b; padding-left: 24px; }
+.sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 20px; font-size: 0.8rem; color: #475569; text-align: center; }
+.sidebar-toggle-btn { position: fixed; top: 15px; left: 15px; width: 40px; height: 40px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #38bdf8; font-size: 1.1rem; cursor: pointer; z-index: 9999; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); }
+.sidebar-toggle-btn:hover { background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.4); color: white; transform: scale(1.05); }
+.modern-sidebar.active ~ .sidebar-toggle-btn { opacity: 0; pointer-events: none; transform: translateX(-50px); }
+
+/* Scrollbar Customization */
+.live-feed-scrollbox::-webkit-scrollbar { width: 6px; }
+.live-feed-scrollbox::-webkit-scrollbar-track { background: transparent; }
+.live-feed-scrollbox::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.live-feed-scrollbox::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.3); }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture & Geography - Arena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/CultureGame.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Script/ajaxCalls.js"></script>
+        <script src="../Script/CultureGame.js"></script>
+
+</head>
+<body>
+
+    <audio id="bgMusic" src="../clavier-music-ambient-video-game-music-438767.mp3" loop></audio>
+<script>
+    document.getElementById('bgMusic').volume = 0.1; 
+</script>
+    <div class="arena-container">
+        <header class="arena-header">
+            <button id="btnExitGame" class="btn-exit"><i class="fa-solid fa-right-from-bracket"></i> Leave Game</button>
+            <div class="score-badge">
+                <span class="score-label">SCORE</span>
+                <span id="lblLiveScore" class="score-value">0</span>
+            </div>
+        </header>
+
+        <main class="arena-main">
+            <div class="question-card animate-fade-in">
+                <div class="card-glow-overlay"></div>
+                <div class="question-icon-wrapper">
+                    <i class="fa-solid fa-landmark-dome"></i>
+                </div>
+                <p id="txtQuestionText">Loading cultural trivia...</p>
+            </div>
+
+            <div class="binary-grid">
+                <button id="btnTrue" class="btn-choice choice-true" data-value="true">
+                    <i class="fa-solid fa-circle-check"></i> True
+                </button>
+                <button id="btnFalse" class="btn-choice choice-false" data-value="false">
+                    <i class="fa-solid fa-circle-xmark"></i> False
+                </button>
+            </div>
+
+            <div id="panelExplanation" class="explanation-panel hidden">
+                <div class="explanation-badge" id="badgeResult">CORRECT</div>
+                <div class="explanation-body">
+                    <h3>Did You Know?</h3>
+                    <p id="txtExplanation">Fact verification log...</p>
+                </div>
+                <button id="btnNextQuestion" class="btn-next">Next Fact <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

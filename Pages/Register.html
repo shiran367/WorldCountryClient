@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Country - Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/Register.css"> 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Script/Register.js"></script>
+       <script src="../Script/ajaxCalls.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+    <div id="globalError" class="global-error"></div>
+
+    <div id="registerFormSection">
+        <h2>Create Account</h2>
+        <div class="subtitle">Join us to explore world countries</div>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" placeholder="English letters & numbers only">
+                <div id="regUsernameErr" class="error-msg">3-15 characters, alphanumeric only.</div>
+            </div>
+            <div class="form-group">
+                <label for="regFullName">Full Name</label>
+                <input type="text" id="regFullName" placeholder="John Doe">
+                <div id="regFullNameErr" class="error-msg">Please enter a valid name.</div>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="example@email.com">
+                <div id="regEmailErr" class="error-msg">Invalid email format.</div>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Min 6 chars, 1 letter & 1 number">
+                <div id="regPasswordErr" class="error-msg">Must be 6+ chars with at least one letter and number.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Languages Spoken</label>
+                <div class="flex-group">
+                    <div class="form-group">
+                        <select id="regLanguage">
+                            <option value="">Loading languages...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="regLangLevel">
+                            <option value="Native">Native</option>
+                            <option value="Fluent">Fluent</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Beginner">Beginner</option>
+                        </select>
+                    </div>
+                    <button type="button" id="addLanguageBtn" class="btn-add-lang">Add</button>
+                </div>
+                <div id="regLanguageErr" class="error-msg">Please add at least one language.</div>
+                
+                <div id="selectedLanguages" class="selected-languages-list"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Continents (Select multiple)</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="Europe"> Europe</label>
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="Asia"> Asia</label>
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="North America"> N. America</label>
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="South America"> S. America</label>
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="Africa"> Africa</label>
+                    <label class="checkbox-item"><input type="checkbox" name="continents" value="Oceania"> Oceania</label>
+                </div>
+                <div id="regContinentErr" class="error-msg">Please select at least one continent.</div>
+            </div>
+
+            <button type="submit">Register Account</button>
+        </form>
+        <div class="toggle-link">
+            Already have an account? <a href="LOGIN.html">Back to Sign In</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

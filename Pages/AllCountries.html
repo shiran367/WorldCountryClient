@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <script>
+        if (!localStorage.getItem("mytoken")) {
+            window.location.href = "login.html";
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Explorer - All Countries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="../CSS/AllCountries.css">
+    <script src="../Script/ajaxCalls.js"></script>
+    <script src="../Script/AllCountries.js"></script>
+</head>
+<body>
+
+    <button id="sidebarToggleBtn" class="sidebar-toggle-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div id="customSidebar" class="modern-sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fa-solid fa-compass"></i> Navigation</h3>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home Dashboard</a></li>
+            <li><a href="AllCountries.html"><i class="fa-solid fa-globe"></i> All Countries</a></li>
+            <li><a href="UserCountries.html"><i class="fa-solid fa-map-location-dot"></i> My Personal Journey</a></li>
+            <li><a href="TripWithAi.html"><i class="fa-solid fa-robot"></i> Build My Trip</a></li>
+            <li><a href="GameIndex.html"><i class="fa-solid fa-gamepad"></i> Play Game</a></li>
+            <li><a href="Weather.html"><i class="fa-solid fa-cloud-sun"></i> Live Weather </a></li>
+             <li><a href="Emergency.html"><i class="fa-solid fa-truck-medical"></i> Emergency SOS</a></li> 
+            <li><a href="UpdateProfile.html"><i class="fa-solid fa-user-gear"></i> Update Profile</a></li>
+            <li><a href="#" id="sidebarLogout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <span>Global Explorer v2.0</span>
+        </div>
+    </div>
+    
+    <header>
+        <div class="header-container">
+            <h1>
+                <a href="index.html" style="text-decoration: none; color: inherit; display: inline-flex; align-items: center;">
+                    <i class="fa-solid fa-earth-americas"></i> Global Explorer
+                </a>
+            </h1>
+            <button class="btn btn-add" id="btnOpenAddModal"><i class="fa-solid fa-plus"></i> Add New Country</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls-panel">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search by name, region, language, currency...">
+            </div>
+            <div class="filter-sort-group">
+                <div class="select-wrapper">
+                    <label for="filterRegion">Region:</label>
+                    <select id="filterRegion">
+                        <option value="">All Regions</option>
+                    </select>
+                </div>
+                <div class="select-wrapper">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy">
+                        <option value="nameCommon">Name (A-Z)</option>
+                        <option value="populationDesc">Population (High to Low)</option>
+                        <option value="populationAsc">Population (Low to High)</option>
+                        <option value="areaDesc">Area (Large to Small)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="countries-grid" id="countriesGrid">
+            <div class="loading-spinner">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Loading world data...
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="countryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Country</h2>
+                <button class="close-modal" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="countryForm">
+                <input type="hidden" id="modalCountryId">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="modalNameCommon">Common Name *</label>
+                        <input type="text" id="modalNameCommon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNameOfficial">Official Name</label>
+                        <input type="text" id="modalNameOfficial">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCapital">Capital City</label>
+                        <input type="text" id="modalCapital">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalRegion">Region *</label>
+                        <input type="text" id="modalRegion" required placeholder="e.g. Asia, Europe">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalSubregion">Subregion</label>
+                        <input type="text" id="modalSubregion">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalFlagUrl">Flag Image URL</label>
+                        <input type="url" id="modalFlagUrl" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalPopulation">Population</label>
+                        <input type="number" id="modalPopulation" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalArea">Area (Km²)</label>
+                        <input type="number" id="modalArea" min="0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fa-regular fa-comment-dots"></i> Languages</label>
+                        <div id="modalLanguagesContainer" class="dynamic-list-container"></div>
+                        <button type="button" class="btn btn-inline-add" id="btnAddLanguageField">
+                            <i class="fa-solid fa-plus"></i> Add Language
+                        </button>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label><i class="fa-solid fa-coins"></i> Currencies</label>
+                        <div id="modalCurrenciesContainer" class="dynamic-list-container"></div>
+                        <button type="button" class="btn btn-inline-add" id="btnAddCurrencyField">
+                            <i class="fa-solid fa-plus"></i> Add Currency
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btnCancelModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnSubmitModal">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="sharesModal">
+        <div class="modal-content" style="max-width: 650px; width: 90%;">
+            <div class="modal-header">
+                <h2 id="sharesModalTitle"><i class="fa-solid fa-comments"></i> Reviews</h2>
+                <button class="close-modal" id="btnCloseSharesModal">&times;</button>
+            </div>
+            
+            <div class="modal-scroll-content" style="max-height: 65vh; overflow-y: auto; padding-right: 5px; margin-top: 15px;">
+                
+                <form id="shareCommentForm" style="margin-bottom: 25px; background: rgba(15, 23, 42, 0.3); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                    <h4 style="margin: 0 0 10px 0; font-size: 0.95rem; color: #38bdf8;">Share your own experience</h4>
+                    
+                    <!-- Dynamic Interactive Stars Rating Picker -->
+                    <div class="rating-picker" style="color: var(--accent-gold); font-size: 1.2rem; display: flex; gap: 6px; margin-bottom: 12px; cursor: pointer;">
+                        <i class="fa-solid fa-star" data-value="1"></i>
+                        <i class="fa-solid fa-star" data-value="2"></i>
+                        <i class="fa-solid fa-star" data-value="3"></i>
+                        <i class="fa-solid fa-star" data-value="4"></i>
+                        <i class="fa-solid fa-star" data-value="5"></i>
+                        <input type="hidden" id="modalShareRatingValue" value="5">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; align-items: flex-end;">
+                        <textarea id="txtShareComment" rows="2" style="flex-grow: 1; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; padding: 10px; font-family: inherit; resize: none;" placeholder="What did you think of this country? Tips, recommendations..." required></textarea>
+                        <button type="submit" class="btn btn-primary" style="height: fit-content; padding: 10px 18px;">Post</button>
+                    </div>
+                </form>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px 0;">
+
+                <h4 style="margin: 0 0 15px 0; font-size: 1rem; color: white;"><i class="fa-solid fa-users"></i> Traveler Activity</h4>
+                <div id="modalCommentsListContainer" style="display: flex; flex-direction: column; gap: 12px;">
+                </div>
+            </div>
+            
+            <div class="modal-footer" style="margin-top: 20px;">
+                <button type="button" id="btnCancelSharesModal" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

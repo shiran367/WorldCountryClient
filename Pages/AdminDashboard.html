@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin System Control Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Script/ajaxCalls.js"></script>
+    <link rel="stylesheet" href="../CSS/AdminDashboard.css">
+    <script src="../Script/AdminDashboard.js"></script>
+</head>
+<body>
+
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-title">
+                <i class="fa-solid fa-gauge-high"></i>
+                <h1>System Operations Control</h1>
+            </div>
+            <button id="btnAdminLogout" class="btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Exit to Login
+            </button>
+        </header>
+
+        <main class="admin-main">
+            <section class="dashboard-section card-glow animate-fade-in">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Usage & Footprint Analytics</h2>
+                    <div class="date-range-picker">
+                        <div class="input-group">
+                            <label for="txtFromDate">From:</label>
+                            <input type="date" id="txtFromDate">
+                        </div>
+                        <div class="input-group">
+                            <label for="txtToDate">To:</label>
+                            <input type="date" id="txtToDate">
+                        </div>
+                        <button id="btnFetchStats" class="btn-primary">
+                            <i class="fa-solid fa-arrows-rotate"></i> Query Metrics
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Traffic & Content Generation</h3>
+                        <canvas id="barChartMetrics"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Distribution Profile</h3>
+                        <canvas id="pieChartMetrics"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-section card-glow animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-users-gear"></i> Managed Account Registry</h2>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="txtUserSearch" placeholder="Search by name or surname...">
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="admin-table" id="tblUsersRegistry">
+                        <thead>
+                            <tr>
+                                <th data-column="userId">ID <i class="fa-solid fa-sort sort-icon"></i></th>
+                                <th data-column="username">Username <i class="fa-solid fa-sort sort-icon"></i></th>
+                                <th data-column="fullName">Full Name <i class="fa-solid fa-sort sort-icon"></i></th>
+                                <th data-column="email">Email Address <i class="fa-solid fa-sort sort-icon"></i></th>
+                                <th data-column="registrationDate">Registered <i class="fa-solid fa-sort sort-icon"></i></th>
+                                <th>Status Control</th>
+                                <th>Account Lock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

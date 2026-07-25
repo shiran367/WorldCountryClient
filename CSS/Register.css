@@ -1,0 +1,189 @@
+:root {
+    --primary-color: #2a6f97;
+    --secondary-color: #014f86;
+    --bg-color: #e2eafc;
+    --error-color: #d90429;
+    --success-color: #2b9348;
+}
+
+body {
+    font-family: 'Assistant', sans-serif;
+    background: linear-gradient(135deg, #a9d6e5 0%, #014f86 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: ltr;
+    padding: 20px 0;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 460px;
+    text-align: center;
+}
+
+h2 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #495057;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: border-color 0.2s;
+    background-color: white;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.flex-group {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.flex-group .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* עיצוב רשימת השפות שנבחרו */
+.selected-languages-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.lang-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+.remove-lang-btn {
+    color: var(--error-color);
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    background: none;
+    padding: 0;
+    width: auto;
+    margin: 0;
+}
+
+.btn-add-lang {
+    width: auto;
+    padding: 10px 15px;
+    margin-top: 0;
+    background-color: var(--success-color);
+}
+
+.btn-add-lang:hover {
+    background-color: #207035;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox-item input {
+    width: auto;
+    cursor: pointer;
+}
+
+.error-msg {
+    color: var(--error-color);
+    font-size: 13px;
+    margin-top: 4px;
+    display: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+.toggle-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.toggle-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.global-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: none;
+}

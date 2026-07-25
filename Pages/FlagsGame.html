@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flags Quiz - Arena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/FlagsGame.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Script/ajaxCalls.js"></script>
+        <script src="../Script/FlagsGame.js"></script>
+
+</head>
+<body>
+
+<audio id="bgMusic" src="../clavier-music-ambient-video-game-music-438767.mp3" loop></audio>  
+<script>
+    document.getElementById('bgMusic').volume = 0.1; 
+</script>    
+      <button id="btnExitGame" class="btn-exit"><i class="fa-solid fa-right-from-bracket"></i> Leave Game</button>
+            <div class="score-badge">
+                <span class="score-label">SCORE</span>
+                <span id="lblLiveScore" class="score-value">0</span>
+            </div>
+        </header>
+
+        <main class="arena-main">
+            <div class="flag-card-glow animate-fade-in">
+                <div class="flag-image-container">
+                    <img id="imgFlag" src="" alt="Guess the Flag">
+                </div>
+            </div>
+
+            <div id="optionsGrid" class="options-grid">
+            </div>
+
+            <div id="panelExplanation" class="explanation-panel hidden">
+                <div class="explanation-badge" id="badgeResult">CORRECT</div>
+                <div class="explanation-body">
+                    <h3>Historical Significance & Meaning:</h3>
+                    <p id="txtExplanation">Loading background story...</p>
+                </div>
+                <button id="btnNextQuestion" class="btn-next">Next Flag <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
