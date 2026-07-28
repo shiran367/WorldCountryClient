@@ -443,7 +443,7 @@ function setupSidebarEvents() {
         e.preventDefault();
         
         if (confirm("Are you sure you want to log out?")) {
-            const token = localStorage.getItem("mytoken") || localStorage.getItem("token");
+            const token = localStorage.getItem("mytoken");
             const url = `${USER_API}Logout?token=${encodeURIComponent(token)}`;
 
             ajaxCall("POST", url, null, 

@@ -34,6 +34,8 @@ $(document).ready(function () {
     $("#btnAdminLogout").on("click", function() {
         if(confirm("Exit back to operational secure login credentials?")) {
             localStorage.clear();
+            const token = localStorage.getItem("mytoken") ;
+            const url = `https://proj.ruppin.ac.il/cgroup25/test2/tar1/api/User/Logout?token=${encodeURIComponent(token)}`;
             window.location.href = "login.html";
         }
     });

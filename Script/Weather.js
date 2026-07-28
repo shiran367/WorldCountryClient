@@ -251,8 +251,8 @@ function setupSidebarEvents() {
         e.preventDefault();
         
         if (confirm("Are you sure you want to log out?")) {
-            const token = localStorage.getItem("mytoken") || localStorage.getItem("token");
-            const url = `https://localhost:7046/api/User/Logout?token=${encodeURIComponent(token)}`;
+            const token = localStorage.getItem("mytoken") ;
+            const url = `https://proj.ruppin.ac.il/cgroup25/test2/tar1/api/User/Logout?token=${encodeURIComponent(token)}`;
 
             ajaxCall("POST", url, null, 
                 function (response) {
